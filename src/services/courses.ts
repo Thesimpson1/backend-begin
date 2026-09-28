@@ -1,5 +1,8 @@
 import {db} from "../constants/index.js";
 
+export const getCourses = () => {
+    return db.courses;
+};
 export const getCoursesById = (id: string) => {
     return db.courses.find((course) => course.id === +id);
 };

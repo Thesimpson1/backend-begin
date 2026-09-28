@@ -6,10 +6,12 @@ import {
     deleteCourse as deleteCourseService,
     getCoursesById as getCoursesByIdService,
     updateCourse as updateCourseService,
+    getCourses as getCoursesService,
 } from "../services/courses.js";
 
 export const getCourses = (req: Request, res: Response) => {
-    res.status(Status.OK).json(db.courses);
+    const courses = getCoursesService();
+    res.status(Status.OK).json(courses);
 };
 export const getCoursesById = (req: RequestWithParams<{id: string}>, res: Response) => {
     const idCourse = req.params.id;
