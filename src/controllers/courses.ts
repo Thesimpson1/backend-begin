@@ -15,7 +15,7 @@ export const getCourses = (req: Request, res: Response) => {
 };
 export const getCoursesById = (req: RequestWithParams<{id: string}>, res: Response) => {
     const idCourse = req.params.id;
-    const course = getCoursesByIdService(idCourse);
+    const course = getCoursesByIdService(+idCourse);
     if (!course) {
         return res.status(Status.NOT_FOUND).json({message: "Course not found"});
     }
@@ -40,7 +40,7 @@ export const updateCourse = (req: RequestWithParams<{id: string}>, res: Response
     if (!req?.body.name) {
         return res.status(Status.OK).json(db.courses);
     }
-    const updatedCourses = updateCourseService({id: idCourse, name: req.body.name});
+    const updatedCourses = updateCourseService({id: +idCourse, name: req.body.name});
     if (!updatedCourses) {
         return res.status(Status.NOT_FOUND).json({message: "Course not found"});
     }
@@ -48,7 +48,7 @@ export const updateCourse = (req: RequestWithParams<{id: string}>, res: Response
 };
 export const deleteCourse = (req: RequestWithParams<{id: string}>, res: Response) => {
     const idCourse = req.params.id;
-    const updatedCourses = deleteCourseService(idCourse);
+    const updatedCourses = deleteCourseService(+idCourse);
     if (!updatedCourses) {
         return res.status(Status.NOT_FOUND).json({message: "Course not found"});
     }

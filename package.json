@@ -1,41 +1,41 @@
 {
-  "name": "backend-start",
-  "version": "0.0.1",
-  "description": "Try to build my own Backend. Learning.",
-  "main": "index.js",
-  "author": "Artur Kulish",
-  "type": "module",
-  "license": "MIT",
-  "scripts": {
-    "dev": "nodemon ./dist/index.js",
-    "watch": "tsc -w",
-    "build": "tsc",
-    "start": "node ./dist/index.js",
-    "test": "jest",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "dependencies": {
-    "express": "^5.2.1",
-    "ts-jest": "^29.4.12"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@jest/globals": "^30.4.1",
-    "@types/express": "^5.0.6",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^26.1.2",
-    "@types/supertest": "^7.2.1",
-    "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "jest": "^30.4.2",
-    "prettier": "^3.6.2",
-    "nodemon": "^3.1.14",
-    "supertest": "^7.2.2",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.46.4"
-  }
+    "name": "backend-start",
+    "version": "0.0.1",
+    "description": "Try to build my own Backend. Learning.",
+    "main": "index.js",
+    "author": "Artur Kulish",
+    "type": "module",
+    "license": "MIT",
+    "scripts": {
+        "dev": "nodemon ./dist/server.js",
+        "watch": "tsc -w",
+        "build": "tsc",
+        "start": "node ./dist/server.js",
+        "test": "jest",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "dependencies": {
+        "express": "^5.2.1",
+        "ts-jest": "^29.4.12"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.1",
+        "@jest/globals": "^30.4.1",
+        "@types/express": "^5.0.6",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^26.1.2",
+        "@types/supertest": "^7.2.1",
+        "eslint": "^9.39.1",
+        "eslint-config-prettier": "^10.1.8",
+        "jest": "^30.4.2",
+        "prettier": "^3.6.2",
+        "nodemon": "^3.1.14",
+        "supertest": "^7.2.2",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.46.4"
+    }
 }
