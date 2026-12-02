@@ -28,8 +28,8 @@ export const createCourse = (req: RequestWithBody<{name: string}>, res: Response
     if (!req?.body.name) {
         return res.status(Status.BAD_REQUEST).json({message: "Name is required"});
     }
-    const updatedCourses = createCourseService(req.body.name);
-    res.status(Status.CREATED).json(updatedCourses);
+    const createdCourse = createCourseService(req.body.name);
+    res.status(Status.CREATED).json(createdCourse);
 };
 export const updateCourse = (req: RequestWithParams<{id: string}>, res: Response) => {
     const idCourse = req.params.id;
@@ -40,17 +40,17 @@ export const updateCourse = (req: RequestWithParams<{id: string}>, res: Response
     if (!req?.body.name) {
         return res.status(Status.OK).json(db.courses);
     }
-    const updatedCourses = updateCourseService({id: +idCourse, name: req.body.name});
-    if (!updatedCourses) {
+    const updatedCourse = updateCourseService({id: +idCourse, name: req.body.name});
+    if (!updatedCourse) {
         return res.status(Status.NOT_FOUND).json({message: "Course not found"});
     }
-    res.status(Status.OK).json(updatedCourses);
+    res.status(Status.OK).json(updatedCourse);
 };
 export const deleteCourse = (req: RequestWithParams<{id: string}>, res: Response) => {
     const idCourse = req.params.id;
-    const updatedCourses = deleteCourseService(+idCourse);
-    if (!updatedCourses) {
+    const deletedCourse = deleteCourseService(+idCourse);
+    if (!deletedCourse) {
         return res.status(Status.NOT_FOUND).json({message: "Course not found"});
     }
-    res.status(200).json(updatedCourses);
+    res.status(Status.NO_CONTENT).send();
 };
