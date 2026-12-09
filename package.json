@@ -10,10 +10,10 @@
         "node": ">=26"
     },
     "scripts": {
-        "dev": "nodemon ./dist/server.js",
+        "dev": "nodemon --exec \"node --env-file=.env\" ./dist/server.js",
         "watch": "tsc -w",
         "build": "tsc",
-        "start": "node ./dist/server.js",
+        "start": "node --env-file=.env ./dist/server.js",
         "test": "jest",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
@@ -21,7 +21,9 @@
         "format:check": "prettier --check ."
     },
     "dependencies": {
+        "dotenv": "^18.0.10",
         "express": "^5.2.1",
+        "pg": "^8.23.1",
         "ts-jest": "^29.4.12",
         "zod": "^4.6.7"
     },
@@ -31,6 +33,7 @@
         "@types/express": "^5.0.6",
         "@types/jest": "^30.0.0",
         "@types/node": "^26.1.2",
+        "@types/pg": "^8.23.1",
         "@types/supertest": "^7.2.1",
         "eslint": "^9.39.1",
         "eslint-config-prettier": "^10.1.8",

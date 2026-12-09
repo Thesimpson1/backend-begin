@@ -20,3 +20,5 @@ __tests__/*.js
 __tests__/*.js.map
 __tests__/*.d.ts
 __tests__/*.d.ts.map
+# Env
+.env
