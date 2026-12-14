@@ -1,47 +1,50 @@
 import request from "supertest";
 import app from "../src/app.js";
-import {db, Status} from "../src/constants/index.js";
-
-const initialCourses = [
-    {id: 1, name: "Node.js"},
-    {id: 2, name: "React"},
-    {id: 3, name: "Angular"},
-    {id: 4, name: "Vue"},
-];
+import {Status} from "../src/constants/index.js";
 
 const invalidNames = [
     {label: "a number", name: 4},
     {label: "only spaces", name: "   "},
-    {label: "longer than 50 characters", name: "a".repeat(51)},
+    {
+        label: "longer than 50 characters",
+        name: "a".repeat(51),
+    },
 ];
-
-beforeEach(() => {
-    db.courses = structuredClone(initialCourses);
-});
 
 describe("Check getCourses request", () => {
     it("returns 200 and the list of courses", async () => {
         const response = await request(app).get("/courses");
 
         expect(response.status).toBe(Status.OK);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body).toEqual(initialCourses);
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body).toBeTruthy();
     });
 });
-describe("Check getCoursesById request", () => {
+describe("Check getCourseById request", () => {
     it("returns 200 and the course", async () => {
-        const response = await request(app).get("/courses/1");
+        const response =
+            await request(app).get("/courses/1");
 
         expect(response.status).toBe(Status.OK);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body).toEqual({id: 1, name: "Node.js"});
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body).toBeTruthy();
     });
     it("returns 404 and the error message", async () => {
-        const response = await request(app).get("/courses/6");
+        const response = await request(app).get(
+            "/courses/9999999",
+        );
 
         expect(response.status).toBe(Status.NOT_FOUND);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body.message).toEqual("Course not found");
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body.message).toEqual(
+            "Course not found",
+        );
     });
 });
 describe("Check createCourse request", () => {
@@ -52,15 +55,19 @@ describe("Check createCourse request", () => {
             .set("Content-Type", "application/json");
 
         expect(response.status).toBe(Status.CREATED);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body).toEqual({id: 5, name: "NodeJS1"});
-        expect(db.courses).toHaveLength(5);
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body.name).toBe("NodeJS1");
     });
     it("returns 400 and the error message when the body is missing", async () => {
-        const response = await request(app).post("/courses");
+        const response =
+            await request(app).post("/courses");
 
         expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.headers["content-type"]).toMatch(/json/);
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
     });
     it("returns 400 and the error message when the name is missing", async () => {
         const response = await request(app)
@@ -68,17 +75,29 @@ describe("Check createCourse request", () => {
             .set("Content-Type", "application/json");
 
         expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.headers["content-type"]).toMatch(/json/);
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
     });
-    it.each(invalidNames)("returns 400 when the name is $label", async ({name}) => {
-        const response = await request(app).post("/courses").send({name});
+    it.each(invalidNames)(
+        "returns 400 when the name is $label",
+        async ({name}) => {
+            const response = await request(app)
+                .post("/courses")
+                .send({name});
 
-        expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.body.message[0].path).toEqual(["name"]);
-        expect(db.courses).toHaveLength(4);
-    });
+            expect(response.status).toBe(
+                Status.BAD_REQUEST,
+            );
+            expect(response.body.message[0].path).toEqual([
+                "name",
+            ]);
+        },
+    );
     it("trims the name before saving", async () => {
-        const response = await request(app).post("/courses").send({name: "  NodeJS1  "});
+        const response = await request(app)
+            .post("/courses")
+            .send({name: "  NodeJS1  "});
 
         expect(response.status).toBe(Status.CREATED);
         expect(response.body.name).toEqual("NodeJS1");
@@ -86,15 +105,20 @@ describe("Check createCourse request", () => {
 });
 describe("Check updateCourse request", () => {
     it("returns 200 and the updated course", async () => {
+        const name = `NodeJS1${Math.random().toString()}`;
         const response = await request(app)
             .put("/courses/1")
-            .send({name: "NodeJS1"})
+            .send({name: name})
             .set("Content-Type", "application/json");
 
         expect(response.status).toBe(Status.OK);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body).toEqual({id: 1, name: "NodeJS1"});
-        expect(db.courses[0]).toEqual({id: 1, name: "NodeJS1"});
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body).toEqual({
+            id: 1,
+            name: name,
+        });
     });
     it("returns 400 and the error message when the name is missing", async () => {
         const response = await request(app)
@@ -102,14 +126,21 @@ describe("Check updateCourse request", () => {
             .set("Content-Type", "application/json");
 
         expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body.message[0].path).toEqual(["name"]);
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body.message[0].path).toEqual([
+            "name",
+        ]);
     });
     it("returns 400 and the error message when the body is missing", async () => {
-        const response = await request(app).put("/courses/1");
+        const response =
+            await request(app).put("/courses/1");
 
         expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.headers["content-type"]).toMatch(/json/);
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
         expect(response.body.message).toBeInstanceOf(Array);
     });
     it("returns 400 and the error message when the id is invalid", async () => {
@@ -119,7 +150,9 @@ describe("Check updateCourse request", () => {
             .set("Content-Type", "application/json");
 
         expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.body.message[0].path).toEqual(["id"]);
+        expect(response.body.message[0].path).toEqual([
+            "id",
+        ]);
     });
     it("returns 404 and the error message", async () => {
         const response = await request(app)
@@ -128,18 +161,32 @@ describe("Check updateCourse request", () => {
             .set("Content-Type", "application/json");
 
         expect(response.status).toBe(Status.NOT_FOUND);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body.message).toEqual("Course not found");
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body.message).toEqual(
+            "Course not found",
+        );
     });
-    it.each(invalidNames)("returns 400 when the name is $label", async ({name}) => {
-        const response = await request(app).put("/courses/1").send({name});
+    it.each(invalidNames)(
+        "returns 400 when the name is $label",
+        async ({name}) => {
+            const response = await request(app)
+                .put("/courses/1")
+                .send({name});
 
-        expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.body.message[0].path).toEqual(["name"]);
-        expect(db.courses[0]).toEqual(initialCourses[0]);
-    });
+            expect(response.status).toBe(
+                Status.BAD_REQUEST,
+            );
+            expect(response.body.message[0].path).toEqual([
+                "name",
+            ]);
+        },
+    );
     it("trims the name before saving", async () => {
-        const response = await request(app).put("/courses/1").send({name: "  NodeJS1  "});
+        const response = await request(app)
+            .put("/courses/1")
+            .send({name: "  NodeJS1  "});
 
         expect(response.status).toBe(Status.OK);
         expect(response.body.name).toEqual("NodeJS1");
@@ -147,23 +194,38 @@ describe("Check updateCourse request", () => {
 });
 describe("Check deleteCourse request", () => {
     it("returns 204 and removes the course", async () => {
-        const response = await request(app).delete("/courses/1");
+        const createdCourse = await request(app)
+            .post("/courses")
+            .send({name: "NodeJS1"})
+            .set("Content-Type", "application/json");
+        const courseId = createdCourse.body.id;
+
+        const response = await request(app).delete(
+            `/courses/${courseId}`,
+        );
 
         expect(response.status).toBe(Status.NO_CONTENT);
         expect(response.body).toEqual({});
-        expect(db.courses).toEqual(initialCourses.slice(1));
     });
     it("returns 400 and the error message when the id is invalid", async () => {
-        const response = await request(app).delete("/courses/0");
+        const response =
+            await request(app).delete("/courses/0");
 
         expect(response.status).toBe(Status.BAD_REQUEST);
-        expect(response.body.message[0].path).toEqual(["id"]);
+        expect(response.body.message[0].path).toEqual([
+            "id",
+        ]);
     });
     it("returns 404 and the error message", async () => {
-        const response = await request(app).delete("/courses/999");
+        const response =
+            await request(app).delete("/courses/999");
 
         expect(response.status).toBe(Status.NOT_FOUND);
-        expect(response.headers["content-type"]).toMatch(/json/);
-        expect(response.body.message).toEqual("Course not found");
+        expect(response.headers["content-type"]).toMatch(
+            /json/,
+        );
+        expect(response.body.message).toEqual(
+            "Course not found",
+        );
     });
 });

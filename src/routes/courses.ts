@@ -3,14 +3,14 @@ import {
     createCourse,
     deleteCourse,
     getCourses,
-    getCoursesById,
+    getCourseById,
     updateCourse,
 } from "../controllers/courses.js";
 
 const coursesRouter = Router();
 
 coursesRouter.get("/", getCourses);
-coursesRouter.get("/:id", getCoursesById);
+coursesRouter.get("/:id", getCourseById);
 
 coursesRouter.post("/", createCourse);
 

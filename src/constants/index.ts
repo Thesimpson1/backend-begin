@@ -6,12 +6,3 @@ export enum Status {
     NOT_FOUND = 404,
     INTERNAL_SERVER_ERROR = 500,
 }
-//Todo: this is going to be replaced by a database
-export const db = {
-    courses: [
-        {id: 1, name: "Node.js"},
-        {id: 2, name: "React"},
-        {id: 3, name: "Angular"},
-        {id: 4, name: "Vue"},
-    ],
-};

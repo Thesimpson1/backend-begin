@@ -1,39 +1,55 @@
-import {db} from "../constants/index.js";
+import {pool} from "../config/database.js";
+import type {CourseSchemaType} from "../schemas/courses.js";
 
-export const getCourses = () => {
-    return [...db.courses];
+export const getCourses = async (): Promise<
+    CourseSchemaType[]
+> => {
+    const result = await pool.query<CourseSchemaType>(
+        "SELECT * FROM courses",
+    );
+    return result.rows;
 };
-export const getCoursesById = (id: number) => {
-    return db.courses.find((course) => course.id === id);
-};
-export const createCourse = (name: string) => {
-    const newCourse = {
-        id: db.courses.length + 1,
-        name,
-    };
-    db.courses.push(newCourse);
-    return newCourse;
-};
-export const updateCourse = ({id, name}: {id: number; name: string}) => {
-    const course = db.courses.find((course) => course.id === id);
+export const getCourseById = async (
+    id: number,
+): Promise<CourseSchemaType | null> => {
+    const result = await pool.query<CourseSchemaType>(
+        `SELECT * FROM courses WHERE id=$1`,
+        [id],
+    );
 
-    if (!course) {
-        return null;
-    }
-
-    const newCourse = {
-        ...course,
-        name,
-    };
-    db.courses = db.courses.map((course) => (course.id === newCourse.id ? newCourse : course));
-    return newCourse;
+    return result.rows[0] ?? null;
 };
-export const deleteCourse = (id: number) => {
-    const course = db.courses.find((course) => course.id === id);
-    if (!course) {
-        return false;
-    }
+export const createCourse = async (
+    name: string,
+): Promise<CourseSchemaType | null> => {
+    const result = await pool.query<CourseSchemaType>(
+        `INSERT INTO courses (name) values ($1) returning *`,
+        [name],
+    );
 
-    db.courses = db.courses.filter((course) => course.id !== +id);
-    return course;
+    return result.rows[0] ?? null;
+};
+export const updateCourse = async ({
+    id,
+    name,
+}: {
+    id: number;
+    name: string;
+}): Promise<CourseSchemaType | null> => {
+    const result = await pool.query<CourseSchemaType>(
+        `UPDATE courses SET name=$2 WHERE id=$1 RETURNING *`,
+        [id, name],
+    );
+
+    return result.rows[0] ?? null;
+};
+export const deleteCourse = async (
+    id: number,
+): Promise<CourseSchemaType | null> => {
+    const result = await pool.query<CourseSchemaType>(
+        `DELETE from courses where id=$1 RETURNING *`,
+        [id],
+    );
+
+    return result.rows[0] ?? null;
 };

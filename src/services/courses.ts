@@ -1,6 +1,6 @@
 import {
     getCourses as getCoursesRepository,
-    getCoursesById as getCoursesByIdRepository,
+    getCourseById as getCourseByIdRepository,
     createCourse as createCourseRepository,
     updateCourse as updateCourseRepository,
     deleteCourse as deleteCourseRepository,
@@ -9,13 +9,19 @@ import {
 export const getCourses = () => {
     return getCoursesRepository();
 };
-export const getCoursesById = (id: number) => {
-    return getCoursesByIdRepository(id);
+export const getCourseById = (id: number) => {
+    return getCourseByIdRepository(id);
 };
 export const createCourse = (name: string) => {
     return createCourseRepository(name);
 };
-export const updateCourse = ({id, name}: {id: number; name: string}) => {
+export const updateCourse = ({
+    id,
+    name,
+}: {
+    id: number;
+    name: string;
+}) => {
     return updateCourseRepository({id, name});
 };
 export const deleteCourse = (id: number) => {
