@@ -11,6 +11,12 @@ const invalidNames = [
     },
 ];
 
+const getExistedId = async (): Promise<number> => {
+    const allCourses = await request(app).get("/courses");
+
+    return allCourses.body[0].id;
+};
+
 describe("Check getCourses request", () => {
     it("returns 200 and the list of courses", async () => {
         const response = await request(app).get("/courses");
@@ -24,8 +30,10 @@ describe("Check getCourses request", () => {
 });
 describe("Check getCourseById request", () => {
     it("returns 200 and the course", async () => {
-        const response =
-            await request(app).get("/courses/1");
+        const courseId = await getExistedId();
+        const response = await request(app).get(
+            `/courses/${courseId}`,
+        );
 
         expect(response.status).toBe(Status.OK);
         expect(response.headers["content-type"]).toMatch(
@@ -105,10 +113,8 @@ describe("Check createCourse request", () => {
 });
 describe("Check updateCourse request", () => {
     it("returns 200 and the updated course", async () => {
+        const courseId = await getExistedId();
         const name = `NodeJS1${Math.random().toString()}`;
-        const allCourses =
-            await request(app).get("/courses");
-        const courseId = allCourses.body[0].id;
 
         const response = await request(app)
             .put(`/courses/${courseId}`)
@@ -125,8 +131,9 @@ describe("Check updateCourse request", () => {
         });
     });
     it("returns 400 and the error message when the name is missing", async () => {
+        const courseId = await getExistedId();
         const response = await request(app)
-            .put("/courses/1")
+            .put(`/courses/${courseId}`)
             .set("Content-Type", "application/json");
 
         expect(response.status).toBe(Status.BAD_REQUEST);
@@ -138,8 +145,10 @@ describe("Check updateCourse request", () => {
         ]);
     });
     it("returns 400 and the error message when the body is missing", async () => {
-        const response =
-            await request(app).put("/courses/1");
+        const courseId = await getExistedId();
+        const response = await request(app).put(
+            `/courses/${courseId}`,
+        );
 
         expect(response.status).toBe(Status.BAD_REQUEST);
         expect(response.headers["content-type"]).toMatch(
@@ -175,8 +184,9 @@ describe("Check updateCourse request", () => {
     it.each(invalidNames)(
         "returns 400 when the name is $label",
         async ({name}) => {
+            const courseId = await getExistedId();
             const response = await request(app)
-                .put("/courses/1")
+                .put(`/courses/${courseId}`)
                 .send({name});
 
             expect(response.status).toBe(
@@ -188,8 +198,9 @@ describe("Check updateCourse request", () => {
         },
     );
     it("trims the name before saving", async () => {
+        const courseId = await getExistedId();
         const response = await request(app)
-            .put("/courses/1")
+            .put(`/courses/${courseId}`)
             .send({name: "  NodeJS1  "});
 
         expect(response.status).toBe(Status.OK);
