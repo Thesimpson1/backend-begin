@@ -106,8 +106,12 @@ describe("Check createCourse request", () => {
 describe("Check updateCourse request", () => {
     it("returns 200 and the updated course", async () => {
         const name = `NodeJS1${Math.random().toString()}`;
+        const allCourses =
+            await request(app).get("/courses");
+        const courseId = allCourses.body[0].id;
+
         const response = await request(app)
-            .put("/courses/1")
+            .put(`/courses/${courseId}`)
             .send({name: name})
             .set("Content-Type", "application/json");
 
@@ -116,7 +120,7 @@ describe("Check updateCourse request", () => {
             /json/,
         );
         expect(response.body).toEqual({
-            id: 1,
+            id: courseId,
             name: name,
         });
     });
